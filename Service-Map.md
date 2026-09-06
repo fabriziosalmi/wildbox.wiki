@@ -15,7 +15,7 @@ Eleven services plus PostgreSQL and Redis. Everything is reached through the gat
 | --- | --- | --- | --- |
 | **identity** | `127.0.0.1:8001` | FastAPI, PostgreSQL, JWT, Stripe | Users, teams, RBAC, API keys, subscription billing |
 | **api** (tools) | `127.0.0.1:8000` | FastAPI, Redis | Unified API over 50+ security tools, with dynamic discovery and execution |
-| **data** | `127.0.0.1:8002` | FastAPI, PostgreSQL, Elasticsearch, Redis | Threat intelligence aggregation and serving |
+| **data** | `127.0.0.1:8002` | FastAPI, PostgreSQL, Redis | Threat intelligence aggregation and serving |
 | **guardian** | `127.0.0.1:8013` | Django, PostgreSQL, Celery, Redis | Vulnerability lifecycle with risk-based prioritisation |
 | **responder** | `127.0.0.1:8018` | FastAPI, Dramatiq, Redis | Incident response automation, YAML playbooks |
 | **cspm** | `127.0.0.1:8019` | FastAPI, Celery, cloud SDKs | Cloud posture management for AWS, Azure, GCP |
@@ -31,7 +31,7 @@ Eleven services plus PostgreSQL and Redis. Everything is reached through the gat
 | **data-scheduler** | none | Scheduled threat-feed refresh |
 | **postgres** | **none** | Reachable only on the Docker network. The mapping exists in the compose file but is commented out, deliberately |
 | **wildbox-redis** | **none** | Same |
-| **automations** | none | n8n workflow automation, **off by default** |
+| **automations** | `127.0.0.1:5678` when started | n8n workflow automation, **off by default**, behind a Compose profile |
 
 ## What starts by default
 
@@ -44,6 +44,10 @@ docker compose --profile automations up -d
 Nothing hard-depends on it. The gateway resolves it dynamically, so `/api/v1/automations/` returns 502 until the profile is started, which is expected rather than broken.
 
 > **Note.** The README describes `cspm` and `sensor` as "in development" and "not enabled in the default docker-compose.yml". They are in fact defined in the default compose file, without a profile, so they do start. Treat their maturity as the README describes it, but do not be surprised to see the containers running.
+
+## Elasticsearch is in the diagram, not in the compose file
+
+The README's architecture diagram and its stack description for `open-security-data` both list Elasticsearch. There is no Elasticsearch service in `docker-compose.yml`, and `data` declares `depends_on: postgres` only. So nothing starts one, and it does not enter the memory budget for a default deployment. Worth knowing if you are sizing a host from the README, or wondering why a search-shaped feature is missing.
 
 ## Networking
 

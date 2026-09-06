@@ -5,7 +5,7 @@ The sequence from a clone to a working login, with the steps that are easy to sk
 ## Before you start
 
 - Docker 20.10 or newer, Docker Compose 2.0 or newer
-- **8 GB RAM minimum, 16 GB recommended.** This is eleven services plus PostgreSQL and Elasticsearch, not a single container
+- **8 GB RAM minimum, 16 GB recommended.** This is eleven services plus PostgreSQL and Redis, not a single container
 - Linux, macOS, or Windows with WSL2
 - Disk space for the images and the databases
 
@@ -67,6 +67,17 @@ In rough order of likelihood:
 2. Read [SECURITY.md](https://github.com/fabriziosalmi/wildbox/blob/main/SECURITY.md) before exposing anything
 3. Configure credentials for the integrations you actually want, following the guides under `docs/guides/`
 4. For production, follow [SETUP_GUIDE.md](https://github.com/fabriziosalmi/wildbox/blob/main/SETUP_GUIDE.md) rather than extending the development compose file
+
+## The compose file describes itself as a test rig
+
+Worth reading the header of `docker-compose.yml` before deciding what this deployment is:
+
+```
+# Wildbox Security Suite - Integration Testing Orchestrator
+# Coordinates all services with shared networking for end-to-end testing
+```
+
+It is the right file for a first run and for evaluating the platform. It is not the production path: [SETUP_GUIDE.md](https://github.com/fabriziosalmi/wildbox/blob/main/SETUP_GUIDE.md) is, and the difference is not cosmetic.
 
 ## A word about exposing it
 

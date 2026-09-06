@@ -8,9 +8,14 @@ Aggregates threat intelligence from 50+ sources, monitors cloud posture on AWS, 
 
 Partly. The services are independent processes behind a gateway, but the default `docker compose up` starts all of them except `automations`. You can comment out what you do not want, keeping in mind that the gateway, identity and PostgreSQL are load-bearing for everything else. `automations` is already optional and behind a profile.
 
-### Why are there almost ninety open pull requests?
+### The issue counter looks alarming. Is the project drowning?
 
-Because 87 of them are Dependabot. The repository has exactly **one** open issue at the time of writing. A visitor reading the issue counter sees 89 and reasonably concludes the project is drowning; the counter includes pull requests. Dependency bumps arriving faster than they are merged is a maintenance backlog, not a pile of unresolved bugs.
+No, and the counter is misleading by construction: GitHub's `open_issues_count` includes pull requests. Nearly every open pull request here is a Dependabot dependency bump, and the number of real open issues is small. Check the two separately rather than trusting the badge:
+
+- [open issues, excluding pull requests](https://github.com/fabriziosalmi/wildbox/issues?q=is%3Aissue+is%3Aopen)
+- [open pull requests](https://github.com/fabriziosalmi/wildbox/pulls?q=is%3Apr+is%3Aopen)
+
+Dependency bumps arriving faster than they are merged is a maintenance backlog, not a pile of unresolved bugs.
 
 ### What does "in development" mean for cspm and sensor?
 
@@ -18,7 +23,7 @@ That the feature surface is incomplete, not that the container is absent. Both a
 
 ### How much hardware does it need?
 
-8 GB of RAM minimum, 16 GB recommended, for eleven services plus PostgreSQL, Redis and Elasticsearch. Below the minimum you get containers killed in ways that look like unrelated bugs.
+8 GB of RAM minimum, 16 GB recommended. That is eleven services plus PostgreSQL and Redis, each in its own container. Below the minimum you get containers killed in ways that look like unrelated bugs.
 
 ### Why can I not reach a service from another machine?
 
@@ -34,4 +39,6 @@ Privately, through [SECURITY.md](https://github.com/fabriziosalmi/wildbox/blob/m
 
 ### Is it ready for production?
 
-The current version is v0.8.0, after a security-hardening phase that closed a three-round audit, 35 issues, and nearly all Dependabot alerts, and added JWT revocation, account lockout and network segmentation. That is a serious posture for a 0.x, and it is still a 0.x: pilot it, read [SETUP_GUIDE.md](https://github.com/fabriziosalmi/wildbox/blob/main/SETUP_GUIDE.md) for the production path, and do not put the development compose file on a public interface.
+It is a 0.x, and the release history is the honest answer. v0.8.0 closed a three-round security audit and added JWT revocation, account lockout and network segmentation. v0.9.0 went further and is worth knowing about before you rely on any single tool: fourteen catalog tools had been fabricating their results with `random`. Nine were rewritten to do real work, five were removed outright (`compliance_checker`, `security_compliance_checker`, `incident_response_automation`, `threat_hunting_platform`, `social_media_osint`), and the catalog went from 59 tools to 54. The same release fixed a privilege escalation on the identity admin endpoints and purged three committed credentials from the repository history.
+
+That is a serious posture for a 0.x, and it is still a 0.x. Pilot it, read [SETUP_GUIDE.md](https://github.com/fabriziosalmi/wildbox/blob/main/SETUP_GUIDE.md) for the production path, and read the [v0.9.0 upgrade notes](https://github.com/fabriziosalmi/wildbox/releases/tag/v0.9.0) if you are coming from v0.8.0: split-origin deployments need a gateway CORS allowlist entry, and `container_security_scanner` now requires Trivy rather than inventing findings when it is absent.
