@@ -1,0 +1,1 @@
+Wildbox · [README](https://github.com/fabriziosalmi/wildbox#readme) · [wildbox.io](https://www.wildbox.io) · [Troubleshooting](https://github.com/fabriziosalmi/wildbox/blob/main/TROUBLESHOOTING.md) · [Report a bug](https://github.com/fabriziosalmi/wildbox/issues/new) · [Report a vulnerability privately](https://github.com/fabriziosalmi/wildbox/blob/main/SECURITY.md)
